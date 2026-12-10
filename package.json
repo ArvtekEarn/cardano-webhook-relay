@@ -1,0 +1,38 @@
+{
+  "name": "cardano-webhook-relay",
+  "version": "0.1.0",
+  "description": "Self-hosted replacement for Blockfrost Secure Webhooks: same event payloads and Blockfrost-Signature header, fed by any Blockfrost-compatible API (Demeter, self-hosted RYO). Plus an IPFS pin exporter.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "cardano-webhook-relay": "bin/cli.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "cardano",
+    "blockfrost",
+    "webhooks",
+    "demeter",
+    "ipfs",
+    "migration"
+  ],
+  "devDependencies": {
+    "@blockfrost/blockfrost-js": "6.2.0"
+  }
+}

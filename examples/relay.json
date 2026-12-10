@@ -1,0 +1,27 @@
+{
+  "source": {
+    "baseUrl": "https://cardano-mainnet.blockfrost-m1.dmtr.host/api/v0",
+    "projectId": "env:DEMETER_KEY",
+    "rps": 4
+  },
+  "pollSeconds": 20,
+  "stateFile": "./relay-state.json",
+  "webhooks": [
+    {
+      "id": "webhook-id-from-your-blockfrost-dashboard",
+      "url": "https://example.com/blockfrost-webhook",
+      "secret": "env:BLOCKFROST_WEBHOOK_TOKEN",
+      "type": "transaction",
+      "confirmations": 2,
+      "conditions": [
+        { "field": "recipient", "operator": "=", "value": "stake1uyehkck0lajq8gr28t9uxnuvgcqrc6070x3k9r8048z8y5gh6ffgw" }
+      ]
+    },
+    {
+      "id": "epoch-switch",
+      "url": "https://example.com/epoch",
+      "secret": "env:BLOCKFROST_WEBHOOK_TOKEN",
+      "type": "epoch"
+    }
+  ]
+}
