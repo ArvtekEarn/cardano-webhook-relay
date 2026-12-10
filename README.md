@@ -10,6 +10,9 @@ and no IPFS** ([Blockfrost](https://blog.blockfrost.io/blockfrost-is-shutting-do
 - **Same signature:** `Blockfrost-Signature: t=…,v1=…` (HMAC-SHA256). Your receiver keeps calling
   `verifyWebhookSignature` (blockfrost-js), `verify_webhook_signature` (blockfrost-python) or the Go SDK; tested
   against the real JS and Python SDKs.
+- **Checked against real Blockfrost events:** captured transaction, delegation, epoch and block webhooks (from the
+  Blockfrost SDKs' own test fixtures) are rebuilt byte for byte, and a real Blockfrost signature is reproduced
+  (`test/blockfrost-fixtures.test.js`).
 - **Same trigger conditions:** recipient / sender (address or stake address), policy id, asset, fingerprint,
   quantity; block pool id / tx count / size / height / fees / output; epoch number; delegation pool id; or any
   JSONPath (`$.tx.asset_mint_or_burn_count > 0`). Up to 5, all must match.

@@ -34,5 +34,13 @@
   ],
   "devDependencies": {
     "@blockfrost/blockfrost-js": "6.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArvtekEarn/cardano-webhook-relay.git"
+  },
+  "homepage": "https://github.com/ArvtekEarn/cardano-webhook-relay#readme",
+  "bugs": {
+    "url": "https://github.com/ArvtekEarn/cardano-webhook-relay/issues"
   }
 }

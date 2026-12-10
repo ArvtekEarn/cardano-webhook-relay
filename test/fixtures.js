@@ -26,17 +26,17 @@ export function makeChain({ from = 100, to = 110, epochSwitchAt = 105, fork = nu
         output_amount: amount, fees: '170000', deposit: '0', size: 300, invalid_before: null, invalid_hereafter: null,
         utxo_count: 2, withdrawal_count: 0, mir_cert_count: 0, delegation_count: delegation ? 1 : 0, stake_cert_count: 0,
         pool_update_count: 0, pool_retire_count: 0, asset_mint_or_burn_count: amount.length > 1 ? 1 : 0, redeemer_count: 0,
-        valid_contract: true });
+        valid_contract: true, treasury_donation: '0' });
       utxos.set(th, { hash: th,
-        inputs: [{ address: ADDR_B, amount: [{ unit: 'lovelace', quantity: '9000000' }], tx_hash: h64('src'), output_index: 0, collateral: false, data_hash: null }],
-        outputs: [{ address: outAddr, amount, output_index: 0, data_hash: null }] });
+        inputs: [{ address: ADDR_B, amount: [{ unit: 'lovelace', quantity: '9000000' }], tx_hash: h64('src'), output_index: 0, data_hash: null, inline_datum: null, reference_script_hash: null, collateral: false, reference: false }],
+        outputs: [{ address: outAddr, amount, output_index: 0, data_hash: null, inline_datum: null, collateral: false, reference_script_hash: null, consumed_by_tx: null }] });
       if (delegation) dels.set(th, [{ index: 0, cert_index: 0, address: STAKE_A, pool_id: POOL, active_epoch: epoch + 2 }]);
     };
     if (h === 102) mk(0, ADDR_A, [{ unit: 'lovelace', quantity: '5000000' }]);
     if (h === 103) { mk(0, ADDR_B, [{ unit: 'lovelace', quantity: '2000000' }]); mk(1, ADDR_A, [{ unit: 'lovelace', quantity: '1500000' }, { unit: UNIT, quantity: '42' }]); }
     if (h === 106) mk(0, ADDR_B, [{ unit: 'lovelace', quantity: '3000000' }], true);
     blocks.set(h, { time: 1700000000 + h * 20, height: h, hash, slot: h * 20, epoch, epoch_slot: h, slot_leader: POOL,
-      size: 1000 + h, tx_count: txHashes.length, output: '0', fees: String(170000 * txHashes.length), block_vrf: 'vrf_vk1x',
+      size: 1000 + h, tx_count: txHashes.length, output: '0', fees: String(170000 * txHashes.length), block_vrf: 'vrf_vk1x', op_cert: h64(`op${h}`), op_cert_counter: '7',
       previous_block: prev, next_block: null, confirmations: to - h });
     blockTxs.set(hash, txHashes);
     prev = hash;
@@ -46,7 +46,7 @@ export function makeChain({ from = 100, to = 110, epochSwitchAt = 105, fork = nu
     500: { epoch: 500, start_time: 1, end_time: 2, first_block_time: 1, last_block_time: 2, block_count: 5, tx_count: 3, output: '1', fees: '2', active_stake: '3' },
     501: { epoch: 501, start_time: 2, end_time: 3, first_block_time: 2, last_block_time: null, block_count: 1, tx_count: 0, output: '0', fees: '0', active_stake: '3' },
   };
-  const pools = { [POOL]: { pool_id: POOL, hex: 'aa', vrf_key: 'bb', blocks_minted: 10, blocks_epoch: 1, live_stake: '1', live_size: 0.1, live_saturation: 0.95, live_delegators: 5, active_stake: '1', active_size: 0.1, declared_pledge: '1', live_pledge: '1', margin_cost: 0.01, fixed_cost: '340000000', reward_account: STAKE_A, owners: [], registration: [], retirement: [] } };
+  const pools = { [POOL]: { pool_id: POOL, hex: 'aa', vrf_key: 'bb', blocks_minted: 10, blocks_epoch: 1, live_stake: '1', live_size: 0.1, live_saturation: 0.95, live_delegators: 5, active_stake: '1', active_size: 0.1, declared_pledge: '1', live_pledge: '1', margin_cost: 0.01, fixed_cost: '340000000', reward_account: STAKE_A, owners: [], registration: [], retirement: [], calidus_key: null } };
 
   function route(path) {
     const [p, qs] = path.split('?');

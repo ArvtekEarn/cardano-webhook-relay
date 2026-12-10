@@ -1,0 +1,548 @@
+{
+ "_source": "blockfrost/openapi openapi.json @ 1d4d5d8 (npm @blockfrost/openapi 0.1.93), MIT. Only type/nullable/required/properties/items kept.",
+ "block_content": {
+  "type": "object",
+  "properties": {
+   "time": {
+    "type": "integer"
+   },
+   "height": {
+    "type": "integer",
+    "nullable": true
+   },
+   "hash": {
+    "type": "string"
+   },
+   "slot": {
+    "type": "integer",
+    "nullable": true
+   },
+   "epoch": {
+    "type": "integer",
+    "nullable": true
+   },
+   "epoch_slot": {
+    "type": "integer",
+    "nullable": true
+   },
+   "slot_leader": {
+    "type": "string"
+   },
+   "size": {
+    "type": "integer"
+   },
+   "tx_count": {
+    "type": "integer"
+   },
+   "output": {
+    "type": "string",
+    "nullable": true
+   },
+   "fees": {
+    "type": "string",
+    "nullable": true
+   },
+   "block_vrf": {
+    "type": "string",
+    "nullable": true
+   },
+   "op_cert": {
+    "type": "string",
+    "nullable": true
+   },
+   "op_cert_counter": {
+    "type": "string",
+    "nullable": true
+   },
+   "previous_block": {
+    "type": "string",
+    "nullable": true
+   },
+   "next_block": {
+    "type": "string",
+    "nullable": true
+   },
+   "confirmations": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "time",
+   "height",
+   "hash",
+   "slot",
+   "epoch",
+   "epoch_slot",
+   "slot_leader",
+   "size",
+   "tx_count",
+   "output",
+   "fees",
+   "block_vrf",
+   "op_cert",
+   "op_cert_counter",
+   "previous_block",
+   "next_block",
+   "confirmations"
+  ]
+ },
+ "tx_content": {
+  "type": "object",
+  "properties": {
+   "hash": {
+    "type": "string"
+   },
+   "block": {
+    "type": "string"
+   },
+   "block_height": {
+    "type": "integer"
+   },
+   "block_time": {
+    "type": "integer"
+   },
+   "slot": {
+    "type": "integer"
+   },
+   "index": {
+    "type": "integer"
+   },
+   "output_amount": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "unit": {
+       "type": "string"
+      },
+      "quantity": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit",
+      "quantity"
+     ]
+    }
+   },
+   "fees": {
+    "type": "string"
+   },
+   "deposit": {
+    "type": "string"
+   },
+   "size": {
+    "type": "integer"
+   },
+   "invalid_before": {
+    "type": "string",
+    "nullable": true
+   },
+   "invalid_hereafter": {
+    "type": "string",
+    "nullable": true
+   },
+   "utxo_count": {
+    "type": "integer"
+   },
+   "withdrawal_count": {
+    "type": "integer"
+   },
+   "mir_cert_count": {
+    "type": "integer"
+   },
+   "delegation_count": {
+    "type": "integer"
+   },
+   "stake_cert_count": {
+    "type": "integer"
+   },
+   "pool_update_count": {
+    "type": "integer"
+   },
+   "pool_retire_count": {
+    "type": "integer"
+   },
+   "asset_mint_or_burn_count": {
+    "type": "integer"
+   },
+   "redeemer_count": {
+    "type": "integer"
+   },
+   "valid_contract": {
+    "type": "boolean"
+   },
+   "treasury_donation": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "hash",
+   "block",
+   "block_height",
+   "block_time",
+   "slot",
+   "index",
+   "output_amount",
+   "fees",
+   "deposit",
+   "size",
+   "invalid_before",
+   "invalid_hereafter",
+   "utxo_count",
+   "withdrawal_count",
+   "mir_cert_count",
+   "delegation_count",
+   "stake_cert_count",
+   "pool_update_count",
+   "pool_retire_count",
+   "asset_mint_or_burn_count",
+   "redeemer_count",
+   "valid_contract",
+   "treasury_donation"
+  ]
+ },
+ "tx_content_utxo": {
+  "type": "object",
+  "properties": {
+   "hash": {
+    "type": "string"
+   },
+   "inputs": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "address": {
+       "type": "string"
+      },
+      "amount": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "unit": {
+          "type": "string"
+         },
+         "quantity": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "unit",
+         "quantity"
+        ]
+       }
+      },
+      "tx_hash": {
+       "type": "string"
+      },
+      "output_index": {
+       "type": "integer"
+      },
+      "data_hash": {
+       "type": "string",
+       "nullable": true
+      },
+      "inline_datum": {
+       "type": "string",
+       "nullable": true
+      },
+      "reference_script_hash": {
+       "type": "string",
+       "nullable": true
+      },
+      "collateral": {
+       "type": "boolean"
+      },
+      "reference": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "address",
+      "amount",
+      "tx_hash",
+      "output_index",
+      "data_hash",
+      "inline_datum",
+      "reference_script_hash",
+      "collateral"
+     ]
+    }
+   },
+   "outputs": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "address": {
+       "type": "string"
+      },
+      "amount": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "unit": {
+          "type": "string"
+         },
+         "quantity": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "unit",
+         "quantity"
+        ]
+       }
+      },
+      "output_index": {
+       "type": "integer"
+      },
+      "data_hash": {
+       "type": "string",
+       "nullable": true
+      },
+      "inline_datum": {
+       "type": "string",
+       "nullable": true
+      },
+      "collateral": {
+       "type": "boolean"
+      },
+      "reference_script_hash": {
+       "type": "string",
+       "nullable": true
+      },
+      "consumed_by_tx": {
+       "type": "string",
+       "nullable": true
+      }
+     },
+     "required": [
+      "address",
+      "amount",
+      "output_index",
+      "data_hash",
+      "inline_datum",
+      "collateral",
+      "reference_script_hash"
+     ]
+    }
+   }
+  },
+  "required": [
+   "hash",
+   "inputs",
+   "outputs"
+  ]
+ },
+ "epoch_content": {
+  "type": "object",
+  "properties": {
+   "epoch": {
+    "type": "integer"
+   },
+   "start_time": {
+    "type": "integer"
+   },
+   "end_time": {
+    "type": "integer"
+   },
+   "first_block_time": {
+    "type": "integer"
+   },
+   "last_block_time": {
+    "type": "integer"
+   },
+   "block_count": {
+    "type": "integer"
+   },
+   "tx_count": {
+    "type": "integer"
+   },
+   "output": {
+    "type": "string"
+   },
+   "fees": {
+    "type": "string"
+   },
+   "active_stake": {
+    "type": "string",
+    "nullable": true
+   }
+  },
+  "required": [
+   "epoch",
+   "start_time",
+   "end_time",
+   "first_block_time",
+   "last_block_time",
+   "block_count",
+   "tx_count",
+   "output",
+   "fees",
+   "active_stake"
+  ]
+ },
+ "pool": {
+  "type": "object",
+  "properties": {
+   "pool_id": {
+    "type": "string"
+   },
+   "hex": {
+    "type": "string"
+   },
+   "vrf_key": {
+    "type": "string"
+   },
+   "blocks_minted": {
+    "type": "integer"
+   },
+   "blocks_epoch": {
+    "type": "integer"
+   },
+   "live_stake": {
+    "type": "string"
+   },
+   "live_size": {
+    "type": "number"
+   },
+   "live_saturation": {
+    "type": "number"
+   },
+   "live_delegators": {
+    "type": "number"
+   },
+   "active_stake": {
+    "type": "string"
+   },
+   "active_size": {
+    "type": "number"
+   },
+   "declared_pledge": {
+    "type": "string"
+   },
+   "live_pledge": {
+    "type": "string"
+   },
+   "margin_cost": {
+    "type": "number"
+   },
+   "fixed_cost": {
+    "type": "string"
+   },
+   "reward_account": {
+    "type": "string"
+   },
+   "owners": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "registration": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "retirement": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "calidus_key": {
+    "type": "object",
+    "nullable": true,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "pub_key": {
+      "type": "string"
+     },
+     "nonce": {
+      "type": "integer"
+     },
+     "tx_hash": {
+      "type": "string"
+     },
+     "block_height": {
+      "type": "integer"
+     },
+     "block_time": {
+      "type": "integer"
+     },
+     "epoch": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "pub_key",
+     "nonce",
+     "tx_hash",
+     "block_height",
+     "block_time",
+     "epoch"
+    ]
+   }
+  },
+  "required": [
+   "pool_id",
+   "hex",
+   "vrf_key",
+   "blocks_minted",
+   "blocks_epoch",
+   "live_stake",
+   "live_size",
+   "live_saturation",
+   "live_delegators",
+   "active_stake",
+   "active_size",
+   "declared_pledge",
+   "live_pledge",
+   "margin_cost",
+   "fixed_cost",
+   "reward_account",
+   "owners",
+   "registration",
+   "retirement",
+   "calidus_key"
+  ]
+ },
+ "tx_content_delegations": {
+  "type": "array",
+  "items": {
+   "type": "object",
+   "properties": {
+    "index": {
+     "type": "integer"
+    },
+    "cert_index": {
+     "type": "integer"
+    },
+    "address": {
+     "type": "string"
+    },
+    "pool_id": {
+     "type": "string"
+    },
+    "active_epoch": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "index",
+    "cert_index",
+    "address",
+    "pool_id",
+    "active_epoch"
+   ]
+  }
+ }
+}
